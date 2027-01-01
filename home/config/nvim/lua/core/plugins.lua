@@ -63,14 +63,8 @@ local plugins = {
   },
   { name = "lualine.nvim", key = "lualine", url = "https://github.com/nvim-lualine/lualine.nvim" },
   {
-    name = "markdown.nvim",
-    key = "markdown",
-    url = "https://github.com/tadmccorkle/markdown.nvim",
-    lazy = true,
-  },
-  {
     name = "markview.nvim",
-    key = "markview",
+    key = "markdown",
     url = "https://github.com/OXY2DEV/markview.nvim",
     lazy = true,
   },

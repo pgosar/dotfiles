@@ -1,7 +1,6 @@
 local group = require("defaults").group
 
-require("markdown").setup({})
-if group.plugins.markview then
+if group.plugins.markdown then
   require("markview").setup({
     latex = { enable = false },
     preview = {

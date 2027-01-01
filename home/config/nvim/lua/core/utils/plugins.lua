@@ -67,8 +67,7 @@ local specs = {
   markdown = {
     key = "markdown",
     packages = {
-      { name = "markdown.nvim", key = "markdown" },
-      { name = "markview.nvim", key = "markview" },
+      { name = "markview.nvim", key = "markdown" },
     },
     configs = { { module = "core.configs.markdown", key = "markdown" } },
   },

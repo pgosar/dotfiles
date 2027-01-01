@@ -185,7 +185,6 @@ M.group = {
     lsp = true,
     lualine = true,
     markdown = true,
-    markview = true,
     mason_lspconfig = true,
     mason_null_ls = true,
     mason_nvim_dap = true,
