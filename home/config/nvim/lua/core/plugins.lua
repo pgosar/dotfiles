@@ -1,4 +1,4 @@
--- List of all active plugins and their git repository URLs for native package management
+-- List of all active plugins; core_init feeds these to vim.pack.add
 local group = require("defaults").group
 
 local function enabled(key) return group.plugins[key] == true end
@@ -19,7 +19,13 @@ local plugins = {
     url = "https://github.com/rafamadriz/friendly-snippets",
     lazy = true,
   },
-  { name = "blink.cmp", key = "blink", url = "https://github.com/saghen/blink.cmp", lazy = true },
+  {
+    name = "blink.cmp",
+    key = "blink",
+    url = "https://github.com/saghen/blink.cmp",
+    lazy = true,
+    version = "v1.10.2",
+  },
   {
     name = "mason.nvim",
     key = "mason",

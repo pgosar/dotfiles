@@ -24,38 +24,40 @@ end
 local ok, defaults = pcall(require, "defaults")
 if not ok then vim.notify("Failed to load defaults.lua") end
 _G.group = defaults.group
--- Native packages bootstrapper
-local start_path = vim.fn.stdpath("config") .. "/pack/plugins/start"
-local opt_path = vim.fn.stdpath("config") .. "/pack/plugins/opt"
-vim.fn.mkdir(start_path, "p")
-vim.fn.mkdir(opt_path, "p")
-
+-- vim.pack manages plugins under stdpath("data")/site/pack/core/opt.
+-- One-time migration: move dirs from the old hand-rolled bootstrapper
+-- (config/pack/plugins/{start,opt}) so nothing re-clones on first run.
 local plugins = require("core.plugins")
-local needs_restart = false
-
-for _, p in ipairs(plugins) do
-  local p_dir = p.lazy and opt_path or start_path
-  local p_path = p_dir .. "/" .. p.name
-  if vim.fn.empty(vim.fn.glob(p_path)) > 0 then
-    needs_restart = true
-    vim.notify("Installing " .. p.name .. "...")
-    local clone_cmd = { "git", "clone", "--depth=1", p.url, p_path }
-    if p.name == "blink.cmp" then
-      clone_cmd = { "git", "clone", "--depth=1", "--branch", "v1.10.2", p.url, p_path }
-    end
-    local obj = vim.system(clone_cmd):wait()
-    if obj.code ~= 0 then
-      vim.notify(
-        string.format("Failed to install %s:\n%s", p.name, obj.stderr or "Unknown error"),
-        vim.log.levels.ERROR
-      )
+local pack_dir = vim.fn.stdpath("data") .. "/site/pack/core/opt"
+vim.fn.mkdir(pack_dir, "p")
+local lazy = {}
+for _, plugin in ipairs(plugins) do
+  lazy[plugin.name] = plugin.lazy == true
+  local target = pack_dir .. "/" .. plugin.name
+  if vim.fn.isdirectory(target) == 0 then
+    for _, kind in ipairs({ "start", "opt" }) do
+      local old = vim.fn.stdpath("config") .. "/pack/plugins/" .. kind .. "/" .. plugin.name
+      if vim.fn.isdirectory(old) == 1 then
+        vim.uv.fs_rename(old, target)
+        break
+      end
     end
   end
 end
 
-if needs_restart then
-  vim.notify("All plugins installed! Please restart Neovim.", vim.log.levels.INFO)
-end
+vim.pack.add(
+  vim.tbl_map(
+    function(plugin) return { src = plugin.url, name = plugin.name, version = plugin.version } end,
+    plugins
+  ),
+  {
+    confirm = false,
+    load = function(plug)
+      -- Lazy plugins stay off runtimepath until packadd via the loader.
+      if not lazy[plug.spec.name] then vim.cmd.packadd({ plug.spec.name, bang = true }) end
+    end,
+  }
+)
 
 -- Load core modules
 for _, source in ipairs({
