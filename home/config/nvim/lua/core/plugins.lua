@@ -1,16 +1,10 @@
--- List of all active plugins and their git repository URLs for native package management
+-- List of all active plugins; core_init feeds these to vim.pack.add
 local group = require("defaults").group
 
 local function enabled(key) return group.plugins[key] == true end
 
 local plugins = {
   { name = "plenary.nvim", key = "plenary", url = "https://github.com/nvim-lua/plenary.nvim" },
-  {
-    name = "nvim-lspconfig",
-    key = "nvim_lspconfig",
-    url = "https://github.com/neovim/nvim-lspconfig",
-    lazy = true,
-  },
   { name = "nui.nvim", key = "nui", url = "https://github.com/MunifTanjim/nui.nvim", lazy = true },
   { name = "dropbar.nvim", key = "dropbar", url = "https://github.com/Bekaboo/dropbar.nvim" },
   {
@@ -25,7 +19,13 @@ local plugins = {
     url = "https://github.com/rafamadriz/friendly-snippets",
     lazy = true,
   },
-  { name = "blink.cmp", key = "blink", url = "https://github.com/saghen/blink.cmp", lazy = true },
+  {
+    name = "blink.cmp",
+    key = "blink",
+    url = "https://github.com/saghen/blink.cmp",
+    lazy = true,
+    version = "v1.10.2",
+  },
   {
     name = "mason.nvim",
     key = "mason",
@@ -69,14 +69,8 @@ local plugins = {
   },
   { name = "lualine.nvim", key = "lualine", url = "https://github.com/nvim-lualine/lualine.nvim" },
   {
-    name = "markdown.nvim",
-    key = "markdown",
-    url = "https://github.com/tadmccorkle/markdown.nvim",
-    lazy = true,
-  },
-  {
     name = "markview.nvim",
-    key = "markview",
+    key = "markdown",
     url = "https://github.com/OXY2DEV/markview.nvim",
     lazy = true,
   },

@@ -52,41 +52,8 @@ M.update_mason = function()
   end
 end
 
---- Update plugins in pack directories
-M.update_plugins = function()
-  local plugin_dirs = {}
-
-  for _, plugin in ipairs(require("core.plugins")) do
-    local package_type = plugin.lazy and "opt" or "start"
-    local dir = vim.fn.stdpath("config") .. "/pack/plugins/" .. package_type .. "/" .. plugin.name
-    if vim.fn.isdirectory(dir) == 1 then table.insert(plugin_dirs, dir) end
-  end
-
-  vim.notify("Updating plugins...")
-  local count = 0
-  for _, dir in ipairs(plugin_dirs) do
-    local name = vim.fs.basename(dir)
-    local stderr = {}
-    vim.fn.jobstart({ "git", "pull" }, {
-      cwd = dir,
-      stdout_buffered = true,
-      stderr_buffered = true,
-      on_stderr = function(_, data)
-        for _, line in ipairs(data) do
-          if line ~= "" then table.insert(stderr, line) end
-        end
-      end,
-      on_exit = function(_, code)
-        if code ~= 0 then
-          local err_msg = #stderr > 0 and table.concat(stderr, "\n") or "Unknown error"
-          vim.notify("Failed to update " .. name .. ":\n" .. err_msg, vim.log.levels.WARN)
-        end
-      end,
-    })
-    count = count + 1
-  end
-  vim.notify("Queued updates for " .. count .. " plugins.")
-end
+--- Update plugins via vim.pack (shows a confirmation buffer)
+M.update_plugins = function() vim.pack.update() end
 
 --- Updates CyberNvim
 M.update_all = function()
