@@ -183,7 +183,6 @@ M.group = {
     indent_blankline = true,
     lazydev = true,
     lsp = true,
-    nvim_lspconfig = true,
     lualine = true,
     markdown = true,
     markview = true,
