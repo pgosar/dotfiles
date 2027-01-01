@@ -11,6 +11,16 @@ fi
 
 CONFIG_HOME="$HOME/.config"
 
+# --dry-run previews the macOS agent installs (home/mac/*/install-mac.sh)
+# and changes nothing; the rest of the install has no dry-run mode yet.
+DRY_RUN=0
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY_RUN=1 ;;
+    *) echo "unknown argument: $arg" >&2; exit 2 ;;
+  esac
+done
+
 warn() {
   printf 'warning: %s\n' "$*" >&2
 }
@@ -288,6 +298,25 @@ install_game_streaming() {
   fi
 }
 
+# macOS LaunchAgents/LaunchDaemons under home/mac: each feature ships
+# its own install-mac.sh; run them all, warn-not-fail per agent.
+install_mac_agents() {
+  if [ "$OS" != "Darwin" ]; then
+    return 0
+  fi
+
+  local installer
+  for installer in "$DOTFILES_HOME_DIR"/mac/*/install-mac.sh; do
+    [ -f "$installer" ] || continue
+    echo "Setting up mac agent: $(basename "$(dirname "$installer")")..."
+    if [ "$DRY_RUN" = 1 ]; then
+      bash "$installer" --dry-run || warn "mac agent setup failed: $installer"
+    else
+      bash "$installer" || warn "mac agent setup failed: $installer"
+    fi
+  done
+}
+
 configure_kde() {
   if [ "$OS" != "Linux" ] || ! command_exists kpackagetool6 || ! command_exists kwriteconfig6; then
     return 0
@@ -376,6 +405,11 @@ DARWIN_LINKS=(
   "$DOTFILES_CONFIG_DIR/yabai|$CONFIG_HOME/yabai"
 )
 
+if [ "$DRY_RUN" = 1 ]; then
+  install_mac_agents
+  exit 0
+fi
+
 # ---- Dotfiles-Dependent User Tools ----------------------------------------
 
 ensure_linux_packages
@@ -448,6 +482,10 @@ fi
 # ---- Game Streaming ---------------------------------------------------------
 
 install_game_streaming
+
+# ---- macOS Agents -----------------------------------------------------------
+
+install_mac_agents
 
 # Ensure generated runtime files exist (seed fallback for fresh installs)
 ensure_generated_theme_files
