@@ -13,8 +13,8 @@
   <key>RunAtLoad</key>
   <true/>
   <key>StandardOutPath</key>
-  <string>/Users/chilly/Library/Logs/tm-watchdog.log</string>
+  <string>__HOME__/Library/Logs/tm-watchdog.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/chilly/Library/Logs/tm-watchdog.log</string>
+  <string>__HOME__/Library/Logs/tm-watchdog.log</string>
 </dict>
 </plist>

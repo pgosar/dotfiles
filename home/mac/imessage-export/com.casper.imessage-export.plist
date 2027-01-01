@@ -6,7 +6,7 @@
 	<string>com.casper.imessage-export</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Users/chilly/.config/casper-scripts/imessage-export.sh</string>
+		<string>__HOME__/.config/casper-scripts/imessage-export.sh</string>
 	</array>
 	<key>StandardErrorPath</key>
 	<string>/tmp/imessage-export.log</string>
